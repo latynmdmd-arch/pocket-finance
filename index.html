@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21134d">
+<title>POCKET — Premium Finance</title>
+<style>
+:root{--bg:#f1eff9;--panel:#fff;--soft:#f7f5fc;--text:#211b38;--muted:#89839f;--line:#e9e4f3;--purple:#7652df;--purple2:#a18af2;--green:#0b9d78;--red:#df5275;--orange:#d98c37;--shadow:0 12px 35px #32205b12;--radius:19px}
+body.dark{--bg:#100e1a;--panel:#1b1729;--soft:#252037;--text:#f5f1ff;--muted:#aaa1c2;--line:#352e49;--purple:#a68af8;--purple2:#c0aaff;--green:#51d6aa;--red:#ff829e;--orange:#f2b866;--shadow:0 14px 40px #0004}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}button,input,select{font:inherit}button{cursor:pointer}
+.intro,.language-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;color:white;background:radial-gradient(ellipse at 18% 15%,#a78bfa,transparent 33%),radial-gradient(ellipse at 85% 85%,#43238d,transparent 40%),linear-gradient(135deg,#21113f,#5633b1 58%,#28164f);transition:.4s}
+.intro.hidden,.language-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-content,.language-content{width:min(450px,100%);text-align:center;animation:rise .6s ease}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.intro-logo{width:105px;height:105px;margin:0 auto 24px;border-radius:32px;background:#ffffff22;border:1px solid #ffffff55;display:grid;place-items:center;box-shadow:0 20px 60px #120b3c66}
+.intro-logo svg{width:75px}.intro-name{font-size:48px;font-weight:900;margin:0;letter-spacing:-2px}.intro-tagline{font-size:11px;letter-spacing:4px;color:#e4d9ff;margin-top:8px}.intro-divider{width:45px;height:3px;background:#ffffffa0;border-radius:5px;margin:28px auto}.intro-description{font-size:14px;line-height:2;color:#f0eaff;max-width:330px;margin:0 auto 30px}
+.start-button{width:min(270px,100%);padding:17px;border:0;border-radius:14px;background:linear-gradient(135deg,#fff,#eee8ff);color:#5532b5;font-weight:900;letter-spacing:3px;box-shadow:0 14px 35px #160b3e55}
+.intro-footer{font-size:10px;color:#d7caff;margin-top:35px;letter-spacing:2px}
+.language-title{font-size:29px;margin:0 0 10px}.language-subtitle{font-size:13px;color:#e2d8ff;line-height:1.8;margin:0 auto 25px;max-width:310px}.language-options{display:grid;gap:12px}
+.language-option{display:flex;align-items:center;gap:15px;text-align:start;width:100%;padding:18px;border:1px solid #ffffff42;border-radius:17px;background:#ffffff13;color:white}
+.language-flag{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#ffffff20;font-size:24px}.language-option strong{display:block;font-size:16px}.language-option small{display:block;color:#e3d9ff;margin-top:5px;font-size:11px}.language-arrow{margin-inline-start:auto;font-size:22px}
+.sidebar{position:fixed;right:0;top:0;bottom:0;width:245px;background:var(--panel);border-left:1px solid var(--line);padding:24px 17px;z-index:5;box-shadow:var(--shadow)}
+body[dir=ltr] .sidebar{right:auto;left:0;border-left:0;border-right:1px solid var(--line)}
+.brand{font-size:29px;font-weight:900;color:var(--purple);padding:10px}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:5px}.brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--purple),#b69eff);color:white;margin-inline-end:7px}
+.nav-title{font-size:10px;color:var(--muted);padding:27px 13px 11px;letter-spacing:1px}.nav{display:grid;gap:7px}.nav button{border:0;background:none;color:var(--muted);padding:13px;border-radius:12px;text-align:start;display:flex;align-items:center;gap:12px;font-size:13px}.nav button.active{background:var(--soft);color:var(--purple);font-weight:bold;box-shadow:inset -3px 0 var(--purple)}.nav-icon{font-size:19px;width:22px}
+.sidebar-bottom{position:absolute;bottom:20px;right:17px;left:17px}.sidebar-note{background:var(--soft);padding:14px;border-radius:14px;font-size:11px;color:var(--muted);line-height:1.8;border:1px solid var(--line)}
+.main{margin-right:245px;padding:28px 32px 65px;max-width:1750px}body[dir=ltr] .main{margin-right:0;margin-left:245px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:27px}h1{font-size:26px;margin:0 0 8px}h2{font-size:18px;margin:0}h3{font-size:14px;margin:0 0 16px}.muted,.sub{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:11px}.btn:hover{border-color:var(--purple)}.btn.primary{background:linear-gradient(120deg,var(--purple),#9b7bf0);color:white;border:0;font-weight:bold}.btn.danger{color:var(--red)}
+.page{display:none;animation:appear .25s}.page.active{display:block}@keyframes appear{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.balance{background:radial-gradient(circle at 88% 12%,#ffffff30,transparent 32%),linear-gradient(130deg,#37206f,#6845c7 60%,#9a7bea);color:white;border:0;min-height:155px}
+.stat-label{color:var(--muted);font-size:12px}.balance .stat-label,.balance .sub{color:#eee6ff}.stat-value{font-size:26px;font-weight:800;margin:18px 0 8px;overflow-wrap:anywhere}.balance .stat-value{font-size:34px}.positive{color:var(--green)}.negative{color:var(--red)}.stat-foot{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:28px 0 14px}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+.chart{height:205px;display:flex;align-items:end;gap:10px;padding-top:18px;border-bottom:1px solid var(--line)}.chart-col{flex:1;height:100%;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:7px;min-width:0}.chart-bar{width:min(38px,80%);background:linear-gradient(180deg,#c0a9ff,var(--purple) 65%,#5d3ac5);border-radius:8px 8px 3px 3px;min-height:3px}.chart-day,.chart-number{font-size:10px;color:var(--muted)}
+.donut-wrap{display:flex;align-items:center;gap:18px;padding-top:12px}.donut{width:140px;height:140px;flex:none;border-radius:50%;position:relative;background:var(--line)}.donut:after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--panel)}.donut-center{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;font-weight:bold}.donut-center small{font-size:10px;color:var(--muted);font-weight:normal}.legend{display:grid;gap:10px;flex:1;font-size:11px;min-width:0}.legend-item{display:flex;justify-content:space-between;gap:7px}.legend-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-left:5px}
+.progress{height:10px;background:var(--bg);border-radius:20px;overflow:hidden;margin:13px 0}.progress-fill{height:100%;background:linear-gradient(90deg,#b8a2ff,var(--purple));border-radius:20px}
+.alert{padding:13px;border-radius:12px;background:#e4f7f0;color:#168665;font-size:12px;margin-top:12px}.alert.warning{background:#fff1dc;color:#a56a1c}.alert.danger{background:#fff0f2;color:#d54d69}
+body.dark .alert{background:#18382f;color:#66d9b4}body.dark .alert.warning{background:#40321e;color:#f2bd72}body.dark .alert.danger{background:#40232d;color:#ff9bab}
+.transaction{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(65px,.7fr) minmax(80px,.7fr) auto;align-items:center;gap:9px;padding:14px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-info{display:flex;align-items:center;gap:10px;min-width:0}.tx-icon{width:41px;height:41px;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);border-radius:13px;flex:none}.tx-title{font-weight:bold;font-size:12px;overflow-wrap:anywhere}.tx-sub,.tx-category,.tx-date{font-size:10px;color:var(--muted);margin-top:5px}.tx-amount{font-weight:bold;font-size:12px;white-space:nowrap}.tx-actions{display:flex;gap:5px;margin-top:6px}.mini-btn{border:0;background:var(--soft);color:var(--muted);border-radius:7px;padding:6px 8px;font-size:10px}.empty{text-align:center;padding:27px 12px;color:var(--muted);font-size:12px}
+.control{border:1px solid var(--line);background:var(--soft);color:var(--text);padding:10px;border-radius:10px;min-width:0;outline:none}.control:focus,.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7652df20}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tools input{flex:1;min-width:130px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#11111b99;z-index:20;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(5px)}.modal-backdrop.show{display:flex}.modal{background:var(--panel);color:var(--text);width:min(490px,100%);padding:23px;border-radius:19px;max-height:90vh;overflow:auto;box-shadow:0 20px 80px #0003}.modal h2{margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);background:var(--soft);color:var(--text);border-radius:10px;outline:none}.tabs{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:11px;margin-bottom:17px}.tabs button{flex:1;border:0;background:none;color:var(--muted);padding:9px;border-radius:8px}.tabs button.active{background:var(--panel);color:var(--purple);font-weight:bold;box-shadow:0 2px 8px #0001}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}.kpi{padding:15px;background:var(--soft);border:1px solid var(--line);border-radius:13px;min-width:0}.kpi small{color:var(--muted)}.kpi strong{display:block;margin-top:8px;overflow-wrap:anywhere;font-size:15px}
+.report-row{display:grid;grid-template-columns:100px 1fr 95px;gap:9px;align-items:center;margin:13px 0;font-size:11px}.report-track{height:8px;background:var(--bg);border-radius:10px;overflow:hidden}.report-track span{display:block;height:100%;background:linear-gradient(90deg,#b8a2ff,var(--purple));border-radius:10px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-row strong{font-size:12px}.setting-row p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:var(--text);color:var(--panel);padding:12px 18px;border-radius:11px;z-index:40;transition:.2s;font-size:12px;box-shadow:var(--shadow);max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}.compare-box{background:var(--soft);padding:14px;border-radius:12px}.compare-box small{color:var(--muted)}.compare-box strong{display:block;font-size:16px;margin-top:7px;overflow-wrap:anywhere}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}.analytics-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;box-shadow:var(--shadow)}.analytics-label{font-size:11px;color:var(--muted);margin-bottom:10px}.analytics-value{font-size:21px;font-weight:800;overflow-wrap:anywhere}.analytics-description{font-size:10px;color:var(--muted);line-height:1.8;margin-top:8px}.insight-list{display:grid;gap:9px}.insight-item{display:flex;align-items:flex-start;gap:10px;background:var(--soft);padding:12px;border-radius:12px;font-size:11px;line-height:1.8}.insight-icon{width:30px;height:30px;flex:none;border-radius:9px;background:#7652df18;display:grid;place-items:center}
+.goal-card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:17px;box-shadow:var(--shadow);margin-bottom:12px}.goal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.goal-name{font-weight:bold;font-size:14px}.goal-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--soft);font-size:21px}.goal-numbers{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-size:11px;color:var(--muted)}.goal-numbers strong{color:var(--text)}.goal-actions{display:flex;gap:6px;margin-top:12px}.goal-actions button{flex:1}
+.category-budget-row{padding:14px 0;border-bottom:1px solid var(--line)}.category-budget-row:last-child{border:0}.category-budget-head{display:flex;justify-content:space-between;gap:8px;font-size:12px}.category-budget-head strong{white-space:nowrap}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.main{padding:22px}}
+@media(max-width:700px){.sidebar{display:none}.main,body[dir=ltr] .main{margin:0;padding:16px 12px 95px}.topbar{align-items:flex-start}h1{font-size:21px}.stats{grid-template-columns:1fr 1fr;gap:9px}.balance{grid-column:span 2}.card{padding:15px;border-radius:15px}.stat-value{font-size:20px}.balance .stat-value{font-size:29px}.transaction{grid-template-columns:minmax(0,1fr) auto;gap:6px}.tx-category,.tx-date{display:none}.mobile-nav{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:none;color:var(--muted);font-size:9px;padding:4px 2px;flex:1}.mobile-nav button.active{color:var(--purple);font-weight:bold}.mobile-nav span{display:block;font-size:18px;margin-bottom:3px}.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:span 2}.analytics-grid{grid-template-columns:1fr}.donut{width:120px;height:120px}.actions .btn{padding:8px 10px}}
+@media(max-width:390px){.form-grid{grid-template-columns:1fr}.donut-wrap{flex-direction:column}.legend{width:100%}.report-row{grid-template-columns:80px 1fr 80px}}
+</style>
+</head>
+<body>
+
+<div class="intro" id="introScreen"><div class="intro-content">
+ <div class="intro-logo"><svg viewBox="0 0 100 100" fill="none"><path d="M28 78V22H54C69 22 78 31 78 45C78 59 69 68 54 68H43V78H28Z" fill="white"/><path d="M43 35V55H53C60 55 64 51 64 45C64 39 60 35 53 35H43Z" fill="#7652df"/></svg></div>
+ <h1 class="intro-name">POCKET</h1><div class="intro-tagline">PERSONAL FINANCE</div><div class="intro-divider"></div>
+ <p class="intro-description">تحكم بأموالك، تابع مصروفاتك، وخطط لمستقبلك المالي بطريقة أوضح.</p>
+ <button class="start-button" id="startButton">START</button><div class="intro-footer">YOUR MONEY. YOUR CONTROL.</div>
+</div></div>
+
+<div class="language-screen hidden" id="languageScreen"><div class="language-content">
+ <div class="intro-logo" style="width:80px;height:80px"><b style="font-size:38px">P</b></div>
+ <h2 class="language-title">Choose your language</h2><p class="language-subtitle">اختر اللغة التي تفضل استخدامها في POCKET. يمكنك تغييرها لاحقاً من الإعدادات.</p>
+ <div class="language-options">
+  <button class="language-option" onclick="selectLanguage('ar')"><span class="language-flag">🇸🇦</span><span><strong>العربية</strong><small>استخدم POCKET باللغة العربية</small></span><span class="language-arrow">←</span></button>
+  <button class="language-option" onclick="selectLanguage('en')"><span class="language-flag">🇬🇧</span><span><strong>English</strong><small>Use POCKET in English</small></span><span class="language-arrow">→</span></button>
+ </div>
+</div></div>
+
+<aside class="sidebar"><div class="brand"><span class="brand-mark">P</span>POCKET.<small>PERSONAL FINANCE</small></div>
+ <div class="nav-title" data-i="menu">القائمة الرئيسية</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="nav-icon">⌂</span><span data-i="home">الرئيسية</span></button>
+  <button data-page="transactions"><span class="nav-icon">⇄</span><span data-i="transactions">العمليات</span></button>
+  <button data-page="reports"><span class="nav-icon">▥</span><span data-i="reports">التقارير</span></button>
+  <button data-page="budget"><span class="nav-icon">◎</span><span data-i="budget">الميزانية</span></button>
+  <button data-page="settings"><span class="nav-icon">⚙</span><span data-i="settings">الإعدادات</span></button>
+ </nav>
+ <div class="sidebar-bottom"><div class="sidebar-note" data-i="localNote">بياناتك محفوظة على هذا الجهاز. احتفظ بنسخة احتياطية بشكل دوري.</div></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted" id="todayText"></div></div><div class="actions"><button class="btn" id="themeButton">☾</button><button class="btn primary" id="addButton">＋ إضافة عملية</button></div></header>
+
+<section class="page active" id="page-dashboard">
+ <div class="stats">
+  <div class="card balance"><div class="stat-label" data-i="balance">الرصيد الحالي</div><div class="stat-value" id="totalBalance">£0.00</div><div class="sub" data-i="balanceSub">الدخل ناقص المصروفات</div></div>
+  <div class="card"><div class="stat-label" data-i="income">إجمالي الدخل</div><div class="stat-value positive" id="totalIncome">£0.00</div><div class="stat-foot" data-i="allIncome">كل الدخل المسجل</div></div>
+  <div class="card"><div class="stat-label" data-i="expenses">إجمالي المصروفات</div><div class="stat-value negative" id="totalExpenses">£0.00</div><div class="stat-foot" data-i="allExpenses">كل المصروفات المسجلة</div></div>
+ </div>
+ <div class="section-head"><h2 data-i="overview">النظرة المالية</h2><span class="muted" data-i="last7">آخر 7 أيام</span></div>
+ <div class="grid"><div class="card"><h3 data-i="spendingTrend">اتجاه المصروفات</h3><div class="chart" id="dashboardChart"></div></div><div class="card"><h3 data-i="spendingDistribution">توزيع المصروفات</h3><div class="donut-wrap"><div class="donut" id="dashboardDonut"><div class="donut-center" id="donutCenter">£0</div></div><div class="legend" id="dashboardLegend"></div></div></div></div>
+ <div class="section-head"><h2 data-i="monthlyBudget">الميزانية الشهرية</h2><button class="btn" onclick="navigate('budget')" data-i="manage">إدارة</button></div><div class="card" id="dashboardBudget"></div>
+ <div class="section-head"><h2 data-i="myGoals">أهداف الادخار</h2><button class="btn" onclick="navigate('budget')" data-i="viewGoals">عرض الأهداف</button></div><div class="card" id="dashboardGoals"></div>
+ <div class="section-head"><h2 data-i="recent">أحدث العمليات</h2><button class="btn" onclick="navigate('transactions')" data-i="viewAll">عرض الكل</button></div><div class="card" id="recentList"></div>
+</section>
+
+<section class="page" id="page-transactions"><div class="section-head"><h2 data-i="allTransactions">كل العمليات</h2><span class="muted" id="transactionCount"></span></div>
+ <div class="card"><div class="tools"><input class="control" id="searchInput" placeholder="ابحث بالوصف أو التصنيف..."><select class="control" id="typeFilter"><option value="all" data-i="allTypes">كل الأنواع</option><option value="income" data-i="incomeOnly">دخل</option><option value="expense" data-i="expenseOnly">مصروف</option></select><select class="control" id="categoryFilter"><option value="all">كل التصنيفات</option></select><input class="control" type="month" id="monthFilter"></div><div id="allTransactionsList"></div></div>
+</section>
+
+<section class="page" id="page-reports">
+ <div class="section-head"><h2 data-i="financialReports">التقارير المالية</h2></div>
+ <div class="card"><div class="tabs"><button class="active" id="weeklyTab" onclick="setReport('week')" data-i="weekly">أسبوعي</button><button id="monthlyTab" onclick="setReport('month')" data-i="monthly">شهري</button><button id="yearlyTab" onclick="setReport('year')" data-i="yearly">سنوي</button></div><div class="kpis" id="reportKpis"></div><h3 data-i="expenseDetails">تفصيل المصروفات</h3><div id="reportBreakdown"></div><div class="section-head"><h3 data-i="periodActivity">نشاط الفترة</h3></div><div class="chart" id="reportChart"></div></div>
+ <div class="section-head"><h2 data-i="monthComparison">مقارنة الأشهر</h2></div><div class="card"><div class="comparison" id="monthComparisonContent"></div></div>
+ <div class="section-head"><h2 data-i="smartAnalytics">التحليلات الذكية</h2></div><div class="analytics-grid">
+  <div class="analytics-card"><div class="analytics-label" data-i="topCategory">أكثر تصنيف إنفاقاً</div><div class="analytics-value" id="topCategoryValue">—</div><div class="analytics-description" id="topCategoryDescription"></div></div>
+  <div class="analytics-card"><div class="analytics-label" data-i="dailyAverage">متوسط الإنفاق اليومي</div><div class="analytics-value" id="dailyAverageValue">—</div><div class="analytics-description" id="dailyAverageDescription"></div></div>
+  <div class="analytics-card"><div class="analytics-label" data-i="forecast">التوقع لنهاية الشهر</div><div class="analytics-value" id="forecastValue">—</div><div class="analytics-description" id="forecastDescription"></div></div>
+  <div class="analytics-card"><div class="analytics-label" data-i="monthlyChange">تغيّر الإنفاق الشهري</div><div class="analytics-value" id="monthlyChangeValue">—</div><div class="analytics-description" id="monthlyChangeDescription"></div></div>
+ </div>
+ <div class="section-head"><h2 data-i="smartInsights">ملاحظاتك المالية</h2></div><div class="card"><div class="insight-list" id="smartInsightsList"></div><p class="muted" data-i="analyticsDisclaimer"></p></div>
+</section>
+
+<section class="page" id="page-budget">
+ <div class="section-head"><h2 data-i="budgetManagement">إدارة الميزانية</h2></div>
+ <div class="grid">
+  <div class="card"><h3 data-i="monthlyLimit">حد الإنفاق الشهري</h3><p class="muted" data-i="budgetDescription">حدد المبلغ الذي تريد الالتزام به كل شهر.</p><input class="control" id="budgetInput" type="number" min="0" step=".01" placeholder="500" style="width:100%;margin-top:10px"><button class="btn primary" style="width:100%;margin-top:11px" onclick="saveBudget()" data-i="saveBudget">حفظ الميزانية</button></div>
+  <div class="card" id="budgetDetails"></div>
+ </div>
+ <div class="section-head"><h2 data-i="categoryBudgets">ميزانيات التصنيفات</h2><button class="btn primary" onclick="openCategoryBudgetModal()" data-i="addCategoryBudget">＋ ميزانية تصنيف</button></div>
+ <div class="card"><div id="categoryBudgetsList"></div></div>
+ <div class="section-head"><h2 data-i="myGoals">أهداف الادخار</h2><button class="btn primary" onclick="openGoalModal()" data-i="addGoal">＋ هدف جديد</button></div>
+ <div id="goalsList"></div>
+ <div class="section-head"><h2 data-i="budgetStatus">حالة الميزانية</h2></div><div id="budgetAlert"></div>
+</section>
+
+<section class="page" id="page-settings"><div class="section-head"><h2 data-i="settings">الإعدادات</h2></div><div class="card">
+ <div class="setting-row"><div><strong data-i="appearance">المظهر</strong><p data-i="appearanceDesc">اختر الوضع الفاتح أو الداكن.</p></div><button class="btn" onclick="toggleTheme()" data-i="change">تغيير</button></div>
+ <div class="setting-row"><div><strong data-i="language">اللغة</strong><p data-i="languageDesc">العربية أو الإنجليزية.</p></div><button class="btn" onclick="openLanguagePicker()" data-i="changeLanguage">تغيير اللغة</button></div>
+ <div class="setting-row"><div><strong data-i="currency">العملة</strong><p data-i="currencyDesc">عملة عرض الأرقام فقط، لا يتم تحويل القيم.</p></div><select class="control" id="currencySelect" onchange="changeCurrency(this.value)"><option value="GBP">GBP £</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="SAR">SAR ر.س</option><option value="AED">AED د.إ</option><option value="IQD">IQD د.ع</option></select></div>
+ <div class="setting-row"><div><strong data-i="export">تصدير نسخة احتياطية</strong><p data-i="exportDesc">احفظ بياناتك في ملف JSON.</p></div><button class="btn primary" onclick="exportData()" data-i="exportButton">تصدير</button></div>
+ <div class="setting-row"><div><strong data-i="import">استعادة نسخة احتياطية</strong><p data-i="importDesc">استرجع بيانات POCKET.</p></div><button class="btn" onclick="$('importFile').click()" data-i="importButton">استيراد</button><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)"></div>
+ <div class="setting-row"><div><strong data-i="reset">مسح جميع البيانات</strong><p data-i="resetDesc">احذف كل العمليات والميزانية والأهداف.</p></div><button class="btn danger" onclick="resetData()" data-i="deleteAll">مسح البيانات</button></div>
+ </div><p class="muted" style="margin-top:17px;line-height:1.8" data-i="privacyNote">بياناتك محفوظة محلياً في هذا المتصفح.</p>
+</section>
+</main>
+
+<nav class="mobile-nav"><button class="active" data-page="dashboard"><span>⌂</span><span data-i="home">الرئيسية</span></button><button data-page="transactions"><span>⇄</span><span data-i="transactions">العمليات</span></button><button data-page="reports"><span>▥</span><span data-i="reports">التقارير</span></button><button data-page="budget"><span>◎</span><span data-i="budget">الميزانية</span></button><button data-page="settings"><span>⚙</span><span data-i="settings">الإعدادات</span></button></nav>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal">
+ <h2 id="modalTitle">إضافة عملية جديدة</h2><form id="transactionForm">
+ <div class="tabs"><button type="button" class="active" id="expenseTab" onclick="chooseType('expense')" data-i="expenseOnly">مصروف</button><button type="button" id="incomeTab" onclick="chooseType('income')" data-i="incomeOnly">دخل</button></div>
+ <div class="form-grid">
+  <div class="field"><label data-i="amount">المبلغ</label><input id="amountInput" type="number" min=".01" step=".01" required></div>
+  <div class="field"><label data-i="category">التصنيف</label><select id="categoryInput"></select></div>
+  <div class="field" style="grid-column:1/-1"><label data-i="description">الوصف</label><input id="descriptionInput" maxlength="70"></div>
+  <div class="field" style="grid-column:1/-1"><label data-i="date">التاريخ</label><input id="dateInput" type="date" required></div>
+ </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()" data-i="cancel">إلغاء</button><button type="button" class="btn primary" id="saveTransactionButton" data-i="saveTransaction">حفظ العملية</button></div>
+ </form></div></div>
+
+<!-- نافذة إنشاء أو تعديل هدف ادخار -->
+<div class="modal-backdrop" id="goalBackdrop"><div class="modal">
+ <h2 id="goalModalTitle">هدف ادخار جديد</h2>
+ <div class="form-grid">
+  <div class="field" style="grid-column:1/-1"><label data-i="goalName">اسم الهدف</label><input id="goalNameInput" maxlength="50" placeholder="مثلاً: جهاز جديد"></div>
+  <div class="field"><label data-i="targetAmount">المبلغ المستهدف</label><input id="goalTargetInput" type="number" min=".01" step=".01"></div>
+  <div class="field"><label data-i="savedAmount">المبلغ المدخر حالياً</label><input id="goalSavedInput" type="number" min="0" step=".01"></div>
+  <div class="field" style="grid-column:1/-1"><label data-i="goalDate">التاريخ المستهدف (اختياري)</label><input id="goalDateInput" type="date"></div>
+ </div>
+ <div class="modal-actions"><button class="btn" onclick="closeGoalModal()" data-i="cancel">إلغاء</button><button class="btn primary" onclick="saveGoal()" data-i="saveGoal">حفظ الهدف</button></div>
+</div></div>
+
+<!-- نافذة إضافة ميزانية تصنيف -->
+<div class="modal-backdrop" id="categoryBudgetBackdrop"><div class="modal">
+ <h2 data-i="categoryBudgetTitle">ميزانية تصنيف</h2>
+ <div class="field"><label data-i="category">التصنيف</label><select id="categoryBudgetCategory" class="control" style="width:100%"></select></div>
+ <div class="field" style="margin-top:13px"><label data-i="categoryLimit">حد الإنفاق الشهري</label><input id="categoryBudgetAmount" type="number" min=".01" step=".01"></div>
+ <div class="modal-actions"><button class="btn" onclick="closeCategoryBudgetModal()" data-i="cancel">إلغاء</button><button class="btn primary" onclick="saveCategoryBudget()" data-i="saveBudget">حفظ الميزانية</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="confirmBackdrop"><div class="modal" style="max-width:390px"><h2 id="confirmTitle">تأكيد العملية</h2><p id="confirmMessage" class="muted" style="line-height:1.8"></p><div class="modal-actions"><button class="btn" id="confirmCancel">إلغاء</button><button class="btn danger" id="confirmAccept">تأكيد</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id),STORAGE_KEY='pocket_pro_data';
+const categories=['food','transport','shopping','bills','entertainment','health','education','salary','gift','other'];
+const categoryNames={food:['طعام','Food'],transport:['مواصلات','Transport'],shopping:['تسوق','Shopping'],bills:['فواتير','Bills'],entertainment:['ترفيه','Entertainment'],health:['صحة','Health'],education:['تعليم','Education'],salary:['راتب','Salary'],gift:['هدية','Gift'],other:['أخرى','Other']};
+const icons={food:'🍔',transport:'🚗',shopping:'🛍️',bills:'💡',entertainment:'🎮',health:'💊',education:'📚',salary:'💼',gift:'🎁',other:'📦'};
+const colors=['#8065ed','#28b78c','#f3a14f','#e76c8c','#5798e9','#aa79d9','#4db8c5','#d58a55','#d5b54b','#9a9aad'];
+const words={
+ar:{
+menu:'القائمة الرئيسية',home:'الرئيسية',transactions:'العمليات',reports:'التقارير',budget:'الميزانية',settings:'الإعدادات',localNote:'بياناتك محفوظة على هذا الجهاز. احتفظ بنسخة احتياطية بشكل دوري.',dashboard:'لوحة التحكم',balance:'الرصيد الحالي',balanceSub:'الدخل ناقص المصروفات',income:'إجمالي الدخل',expenses:'إجمالي المصروفات',allIncome:'كل الدخل المسجل',allExpenses:'كل المصروفات المسجلة',overview:'النظرة المالية',last7:'آخر 7 أيام',spendingTrend:'اتجاه المصروفات',spendingDistribution:'توزيع المصروفات',monthlyBudget:'الميزانية الشهرية',manage:'إدارة',recent:'أحدث العمليات',viewAll:'عرض الكل',allTransactions:'كل العمليات',allTypes:'كل الأنواع',incomeOnly:'دخل',expenseOnly:'مصروف',financialReports:'التقارير المالية',weekly:'أسبوعي',monthly:'شهري',yearly:'سنوي',expenseDetails:'تفصيل المصروفات',periodActivity:'نشاط الفترة',monthComparison:'مقارنة الأشهر',budgetManagement:'إدارة الميزانية',monthlyLimit:'حد الإنفاق الشهري',budgetDescription:'حدد المبلغ الذي تريد الالتزام به كل شهر.',saveBudget:'حفظ الميزانية',budgetStatus:'حالة الميزانية',appearance:'المظهر',appearanceDesc:'اختر الوضع الفاتح أو الداكن.',change:'تغيير',language:'اللغة',languageDesc:'العربية أو الإنجليزية.',changeLanguage:'تغيير اللغة',currency:'العملة',currencyDesc:'عملة عرض الأرقام فقط، لا يتم تحويل القيم.',export:'تصدير نسخة احتياطية',exportDesc:'احفظ بياناتك في ملف JSON.',exportButton:'تصدير',import:'استعادة نسخة احتياطية',importDesc:'استرجع بيانات POCKET.',importButton:'استيراد',reset:'مسح جميع البيانات',resetDesc:'احذف كل العمليات والميزانيات والأهداف.',deleteAll:'مسح البيانات',privacyNote:'بياناتك محفوظة محلياً في هذا المتصفح. لا يوجد اتصال بحسابك البنكي ولا مزامنة تلقائية بين الأجهزة.',amount:'المبلغ',category:'التصنيف',description:'الوصف',date:'التاريخ',cancel:'إلغاء',saveTransaction:'حفظ العملية',add:'＋ إضافة عملية',edit:'تعديل',delete:'حذف',thisMonth:'هذا الشهر',remaining:'المتبقي:',over:'تجاوزت ميزانيتك بمقدار ',near:'اقتربت من الحد الشهري للميزانية.',within:'أنت ضمن حدود ميزانيتك.',noBudget:'لم تحدد ميزانية لهذا الشهر بعد.',noBudgetSet:'لم تحدد ميزانية بعد. أضف مبلغاً للبدء.',noExpenses:'لا توجد مصروفات بعد',noTransactions:'لا توجد عمليات حتى الآن.',noMatching:'لا توجد عمليات مطابقة.',incomeSaved:'تم حفظ الدخل',expenseSaved:'تم حفظ المصروف',updated:'تم تحديث العملية',deleted:'تم حذف العملية',savedBudget:'تم حفظ الميزانية',validAmount:'أدخل مبلغاً صحيحاً',validDate:'اختر تاريخاً صحيحاً',chooseCategory:'اختر تصنيفاً',notFound:'لم يتم العثور على العملية',deleteConfirm:'هل تريد حذف هذه العملية؟',resetConfirm:'هل أنت متأكد؟ سيتم حذف كل البيانات.',replaceConfirm:'سيتم استبدال البيانات الحالية. هل تريد المتابعة؟',imported:'تم استيراد البيانات',exported:'تم تجهيز النسخة الاحتياطية',invalidBackup:'ملف النسخة الاحتياطية غير صالح',saveError:'تعذر حفظ البيانات في هذا المتصفح.',importError:'تعذر قراءة الملف',remainingBudget:'المتبقي من الميزانية',currentMonth:'الشهر الحالي',previousMonth:'الشهر السابق',changePercent:'التغير',noPrevious:'لا توجد مصروفات مسجلة في الشهر السابق',searchPlaceholder:'ابحث بالوصف أو التصنيف...',descriptionPlaceholder:'اكتب وصف العملية',allCategories:'كل التصنيفات',editTitle:'تعديل العملية',addTitle:'إضافة عملية جديدة',net:'الصافي',backupFailed:'فشل تصدير النسخة الاحتياطية',confirmTitle:'تأكيد العملية',confirm:'تأكيد',smartAnalytics:'التحليلات الذكية',topCategory:'أكثر تصنيف إنفاقاً',dailyAverage:'متوسط الإنفاق اليومي',forecast:'التوقع لنهاية الشهر',monthlyChange:'تغيّر الإنفاق الشهري',smartInsights:'ملاحظاتك المالية',analyticsDisclaimer:'هذه التوقعات حسابات تقديرية مبنية على العمليات التي سجلتها فقط.',noCategoryData:'لا توجد مصروفات مسجلة هذا الشهر.',topCategoryText:'هو التصنيف الأعلى إنفاقاً هذا الشهر.',averageText:'متوسط مصروفاتك اليومية حتى الآن.',forecastText:'تقدير تقريبي إذا استمر معدل الإنفاق الحالي.',noForecast:'سجّل بعض المصروفات حتى يظهر التوقع.',increase:'مصروفاتك أعلى من الشهر السابق.',decrease:'مصروفاتك أقل من الشهر السابق.',same:'مصروفاتك قريبة من الشهر السابق.',noCompare:'لا توجد بيانات كافية للمقارنة بعد.',insightNoData:'أضف عمليات مصروفات حتى تظهر ملاحظات مخصصة.',insightTop:'أعلى تصنيف لديك هو ',insightBudgetGood:'أنت حالياً ضمن ميزانيتك الشهرية.',insightBudgetBad:'إنفاقك تجاوز الميزانية الشهرية.',insightBudgetNear:'استهلكت 80% أو أكثر من ميزانيتك.',insightForecast:'إذا استمر المعدل الحالي، قد يصل إنفاقك إلى ',insightCompareUp:'الإنفاق ارتفع مقارنة بالشهر السابق.',insightCompareDown:'الإنفاق انخفض مقارنة بالشهر السابق.',insightNoBudget:'حدد ميزانية شهرية حتى تتمكن من متابعة حد الإنفاق.',myGoals:'أهداف الادخار',viewGoals:'عرض الأهداف',addGoal:'＋ هدف جديد',goalName:'اسم الهدف',targetAmount:'المبلغ المستهدف',savedAmount:'المبلغ المدخر حالياً',goalDate:'التاريخ المستهدف (اختياري)',saveGoal:'حفظ الهدف',goalNew:'هدف ادخار جديد',goalEdit:'تعديل هدف الادخار',goalNameRequired:'اكتب اسم الهدف.',goalTargetInvalid:'أدخل مبلغاً مستهدفاً صحيحاً.',goalSavedInvalid:'المبلغ المدخر غير صحيح.',goalSaved:'تم حفظ الهدف.',goalDeleted:'تم حذف الهدف.',goalDeleteConfirm:'هل تريد حذف هدف الادخار هذا؟',goalComplete:'اكتمل الهدف! أحسنت.',goalRemaining:'المتبقي للوصول للهدف',goalProgress:'نسبة الإنجاز',noGoals:'لم تنشئ أهداف ادخار بعد. ابدأ بهدفك الأول!',goalDateLabel:'الموعد',categoryBudgets:'ميزانيات التصنيفات',addCategoryBudget:'＋ ميزانية تصنيف',categoryBudgetTitle:'ميزانية تصنيف',categoryLimit:'حد الإنفاق الشهري',categoryBudgetSaved:'تم حفظ ميزانية التصنيف.',categoryBudgetDeleted:'تم حذف ميزانية التصنيف.',categoryBudgetExists:'هذا التصنيف لديه ميزانية بالفعل. يمكنك تعديلها.',categoryBudgetDeleteConfirm:'حذف ميزانية هذا التصنيف؟',noCategoryBudgets:'لم تضف ميزانيات للتصنيفات بعد.',spent:'المصروف',used:'المستخدم',goal:'هدف',goalReached:'تم الوصول للهدف',goalTarget:'المستهدف',goalAdd:'إضافة مبلغ مدخر',goalAddAmount:'كم تريد إضافة إلى مدخرات الهدف؟',goalContribution:'إضافة ادخار',goalContributionSaved:'تم تحديث مبلغ الادخار.',categoryOver:'تجاوزت الحد المحدد لهذا التصنيف.',categoryNear:'اقتربت من حد هذا التصنيف.',categoryWithin:'أنت ضمن حد هذا التصنيف.'
+},
+en:{
+menu:'MAIN MENU',home:'Home',transactions:'Transactions',reports:'Reports',budget:'Budget',settings:'Settings',localNote:'Your data is saved on this device. Keep a backup regularly.',dashboard:'Dashboard',balance:'Current balance',balanceSub:'Income minus expenses',income:'Total income',expenses:'Total expenses',allIncome:'All recorded income',allExpenses:'All recorded expenses',overview:'Financial overview',last7:'Last 7 days',spendingTrend:'Spending trend',spendingDistribution:'Spending distribution',monthlyBudget:'Monthly budget',manage:'Manage',recent:'Recent transactions',viewAll:'View all',allTransactions:'All transactions',allTypes:'All types',incomeOnly:'Income',expenseOnly:'Expense',financialReports:'Financial reports',weekly:'Weekly',monthly:'Monthly',yearly:'Yearly',expenseDetails:'Expense breakdown',periodActivity:'Period activity',monthComparison:'Monthly comparison',budgetManagement:'Budget management',monthlyLimit:'Monthly spending limit',budgetDescription:'Set the amount you want to stay within each month.',saveBudget:'Save budget',budgetStatus:'Budget status',appearance:'Appearance',appearanceDesc:'Choose light or dark mode.',change:'Change',language:'Language',languageDesc:'Arabic or English.',changeLanguage:'Change language',currency:'Currency',currencyDesc:'Display currency only. Values are not converted.',export:'Export backup',exportDesc:'Save your data as a JSON file.',exportButton:'Export',import:'Restore backup',importDesc:'Restore your POCKET data.',importButton:'Import',reset:'Clear all data',resetDesc:'Delete all transactions, budgets and goals.',deleteAll:'Clear data',privacyNote:'Your data is stored locally in this browser. No bank connection or automatic device sync.',amount:'Amount',category:'Category',description:'Description',date:'Date',cancel:'Cancel',saveTransaction:'Save transaction',add:'＋ Add transaction',edit:'Edit',delete:'Delete',thisMonth:'This month',remaining:'Remaining:',over:'You are over budget by ',near:'You are approaching your monthly limit.',within:'You are within your budget.',noBudget:'No monthly budget set yet.',noBudgetSet:'No budget set. Add an amount to get started.',noExpenses:'No expenses yet',noTransactions:'No transactions yet.',noMatching:'No matching transactions.',incomeSaved:'Income saved',expenseSaved:'Expense saved',updated:'Transaction updated',deleted:'Transaction deleted',savedBudget:'Budget saved',validAmount:'Enter a valid amount',validDate:'Choose a valid date',chooseCategory:'Choose a category',notFound:'Transaction not found',deleteConfirm:'Delete this transaction?',resetConfirm:'Are you sure? All data will be deleted.',replaceConfirm:'This will replace current data. Continue?',imported:'Backup imported',exported:'Backup exported',invalidBackup:'Invalid backup file',saveError:'Could not save data in this browser.',importError:'Could not read file',remainingBudget:'Budget remaining',currentMonth:'Current month',previousMonth:'Previous month',changePercent:'Change',noPrevious:'No expenses recorded in the previous month',searchPlaceholder:'Search description or category...',descriptionPlaceholder:'Enter a description',allCategories:'All categories',editTitle:'Edit transaction',addTitle:'Add new transaction',net:'Net',backupFailed:'Backup export failed',confirmTitle:'Confirm action',confirm:'Confirm',smartAnalytics:'Smart analytics',topCategory:'Top spending category',dailyAverage:'Average daily spending',forecast:'End-of-month forecast',monthlyChange:'Monthly spending change',smartInsights:'Your financial insights',analyticsDisclaimer:'These forecasts are estimates based only on the transactions you entered.',noCategoryData:'No expenses recorded this month.',topCategoryText:'is your highest spending category this month.',averageText:'Your average daily expenses so far.',forecastText:'An estimate if your current spending rate continues.',noForecast:'Record some expenses to see a forecast.',increase:'Your spending is higher than last month.',decrease:'Your spending is lower than last month.',same:'Your spending is close to last month.',noCompare:'Not enough data for a comparison yet.',insightNoData:'Add expense transactions to generate insights.',insightTop:'Your top spending category is ',insightBudgetGood:'You are within your monthly budget.',insightBudgetBad:'Your spending has exceeded your monthly budget.',insightBudgetNear:'You have used 80% or more of your budget.',insightForecast:'At the current rate, spending may reach ',insightCompareUp:'Spending increased compared with last month.',insightCompareDown:'Spending decreased compared with last month.',insightNoBudget:'Set a monthly budget to track your spending.',myGoals:'Savings goals',viewGoals:'View goals',addGoal:'＋ New goal',goalName:'Goal name',targetAmount:'Target amount',savedAmount:'Amount saved so far',goalDate:'Target date (optional)',saveGoal:'Save goal',goalNew:'New savings goal',goalEdit:'Edit savings goal',goalNameRequired:'Enter a goal name.',goalTargetInvalid:'Enter a valid target amount.',goalSavedInvalid:'Enter a valid saved amount.',goalSaved:'Goal saved.',goalDeleted:'Goal deleted.',goalDeleteConfirm:'Delete this savings goal?',goalComplete:'Goal completed! Well done.',goalRemaining:'Remaining to reach goal',goalProgress:'Progress',noGoals:'No savings goals yet. Create your first goal!',goalDateLabel:'Due date',categoryBudgets:'Category budgets',addCategoryBudget:'＋ Category budget',categoryBudgetTitle:'Category budget',categoryLimit:'Monthly spending limit',categoryBudgetSaved:'Category budget saved.',categoryBudgetDeleted:'Category budget deleted.',categoryBudgetExists:'This category already has a budget. You can edit it.',categoryBudgetDeleteConfirm:'Delete this category budget?',noCategoryBudgets:'No category budgets added yet.',spent:'Spent',used:'Used',goal:'Goal',goalReached:'Goal reached',goalTarget:'Target',goalAdd:'Add saved amount',goalAddAmount:'How much would you like to add to this goal?',goalContribution:'Add savings',goalContributionSaved:'Savings amount updated.',categoryOver:'You exceeded this category limit.',categoryNear:'You are approaching this category limit.',categoryWithin:'You are within this category limit.'
+}};
+let state={transactions:[],budgets:{},categoryBudgets:{},goals:[],currency:'GBP',theme:'light',language:null};
+let language='ar',formType='expense',editingId=null,reportPeriod='week',currentPage='dashboard',editingGoalId=null,editingCategoryBudget=null,confirmCallback=null;
+function tr(k){return words[language][k]||k}
+function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T12:00:00');return !isNaN(d)&&d.toISOString().slice(0,10)===s}
+function validMonthKey(k){if(typeof k!=='string'||!/^(\d{4})-(0[1-9]|1[0-2])$/.test(k))return false;const y=Number(k.slice(0,4));return y>=1900&&y<=2200}
+function monthKey(date=today()){return date.slice(0,7)}
+function shiftMonth(key,delta){const [y,m]=key.split('-').map(Number),d=new Date(y,m-1+delta,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function monthList(key){return state.transactions.filter(x=>x.date.slice(0,7)===key)}
+function sums(list){return list.reduce((a,x)=>{a[x.type]+=x.amount;return a},{income:0,expense:0})}
+function budgetValue(){return Number(state.budgets[monthKey()]||0)}
+function tCategory(k){return categoryNames[k]?.[language==='ar'?0:1]||k}
+function money(n){try{return new Intl.NumberFormat(language==='ar'?'ar-GB':'en-GB',{style:'currency',currency:state.currency,maximumFractionDigits:2}).format(n||0)}catch{return(n||0)+' '+state.currency}}
+function showToast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove('show'),2500)}
+function askConfirm(msg,cb){$('confirmTitle').textContent=tr('confirmTitle');$('confirmMessage').textContent=msg;$('confirmAccept').textContent=tr('confirm');$('confirmCancel').textContent=tr('cancel');$('confirmBackdrop').classList.add('show');confirmCallback=cb}
+function closeConfirm(){$('confirmBackdrop').classList.remove('show');confirmCallback=null}
+$('confirmCancel').addEventListener('click',closeConfirm);$('confirmBackdrop').addEventListener('click',e=>{if(e.target===$('confirmBackdrop'))closeConfirm()});$('confirmAccept').addEventListener('click',()=>{const cb=confirmCallback;closeConfirm();if(cb)cb()});
+
+function normalizeState(raw){
+ const n={transactions:[],budgets:{},categoryBudgets:{},goals:[],currency:'GBP',theme:'light',language:null};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return n;
+ const ids=new Set();
+ if(Array.isArray(raw.transactions))n.transactions=raw.transactions.filter(x=>{
+  if(!x||typeof x!=='object'||typeof x.id!=='string'||!x.id.trim()||x.id.length>100||ids.has(x.id)||!['income','expense'].includes(x.type)||typeof x.amount!=='number'||!Number.isFinite(x.amount)||x.amount<=0||x.amount>Number.MAX_SAFE_INTEGER||!validDate(x.date)||!categories.includes(x.category))return false;
+  ids.add(x.id);return true;
+ }).map(x=>({id:x.id,type:x.type,amount:x.amount,category:x.category,description:typeof x.description==='string'?x.description.slice(0,70):'',date:x.date}));
+ if(raw.budgets&&typeof raw.budgets==='object'&&!Array.isArray(raw.budgets))Object.entries(raw.budgets).forEach(([k,v])=>{let a=Number(v);if(validMonthKey(k)&&Number.isFinite(a)&&a>=0&&a<=Number.MAX_SAFE_INTEGER)n.budgets[k]=a});
+ if(raw.categoryBudgets&&typeof raw.categoryBudgets==='object'&&!Array.isArray(raw.categoryBudgets))Object.entries(raw.categoryBudgets).forEach(([k,v])=>{let a=Number(v);if(categories.includes(k)&&k!=='salary'&&Number.isFinite(a)&&a>0&&a<=Number.MAX_SAFE_INTEGER)n.categoryBudgets[k]=a});
+ const goalIds=new Set();
+ if(Array.isArray(raw.goals))n.goals=raw.goals.filter(g=>{
+  if(!g||typeof g!=='object'||typeof g.id!=='string'||!g.id||goalIds.has(g.id)||typeof g.name!=='string'||!g.name.trim()||typeof g.target!=='number'||!Number.isFinite(g.target)||g.target<=0||g.target>Number.MAX_SAFE_INTEGER||typeof g.saved!=='number'||!Number.isFinite(g.saved)||g.saved<0||g.saved>Number.MAX_SAFE_INTEGER)return false;
+  goalIds.add(g.id);return !g.date||validDate(g.date);
+ }).map(g=>({id:g.id,name:g.name.slice(0,50),target:g.target,saved:g.saved,date:g.date||''}));
+ if(['GBP','USD','EUR','SAR','AED','IQD'].includes(raw.currency))n.currency=raw.currency;
+ if(['dark','light'].includes(raw.theme))n.theme=raw.theme;
+ if(['ar','en'].includes(raw.language))n.language=raw.language;
+ return n;
+}
+function save(){try{const s=JSON.stringify(state);localStorage.setItem(STORAGE_KEY,s);if(localStorage.getItem(STORAGE_KEY)!==s)throw Error('verify');return true}catch(e){console.error(e);showToast(tr('saveError'));return false}}
+function load(){try{const s=localStorage.getItem(STORAGE_KEY);if(s)state=normalizeState(JSON.parse(s))}catch(e){console.error(e);showToast(tr('saveError'))}}
+function applyTheme(){document.body.classList.toggle('dark',state.theme==='dark');$('themeButton').textContent=state.theme==='dark'?'☀':'☾'}
+function toggleTheme(){const old=state.theme;state.theme=state.theme==='dark'?'light':'dark';if(save())applyTheme();else state.theme=old}
+function changeCurrency(v){if(!['GBP','USD','EUR','SAR','AED','IQD'].includes(v))return;const old=state.currency;state.currency=v;if(save())renderAll();else{state.currency=old;$('currencySelect').value=old}}
+function openLanguagePicker(){$('languageScreen').classList.remove('hidden')}
+function selectLanguage(l){if(!['ar','en'].includes(l))return;const old=state.language;state.language=l;if(!save()){state.language=old;return}language=l;applyLanguage();$('languageScreen').classList.add('hidden');$('introScreen').classList.add('hidden')}
+function pageTitle(p){return tr(({dashboard:'dashboard',transactions:'transactions',reports:'financialReports',budget:'budgetManagement',settings:'settings'})[p])}
+function applyLanguage(){
+ document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(el=>{if(words[language][el.dataset.i])el.textContent=tr(el.dataset.i)});
+ $('addButton').textContent=tr('add');$('searchInput').placeholder=tr('searchPlaceholder');$('descriptionInput').placeholder=tr('descriptionPlaceholder');
+ $('pageTitle').textContent=pageTitle(currentPage);$('todayText').textContent=new Date().toLocaleDateString(language==='ar'?'ar':'en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ updateCategoryOptions();updateCategoryFilter();updateCategoryBudgetOptions();renderAll();
+}
+function navigate(p){currentPage=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=pageTitle(p)}
+document.querySelectorAll('[data-page]').forEach(x=>x.addEventListener('click',()=>navigate(x.dataset.page)));
+$('startButton').addEventListener('click',()=>{if(state.language){language=state.language;applyLanguage();$('introScreen').classList.add('hidden')}else openLanguagePicker()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeGoalModal();closeCategoryBudgetModal();closeConfirm();$('languageScreen').classList.add('hidden')}});
+function updateCategoryOptions(selected){const s=$('categoryInput'),old=selected||s.value;s.innerHTML='';categories.forEach(k=>{if(formType==='income'&&!['salary','gift','other'].includes(k))return;if(formType==='expense'&&k==='salary')return;const o=document.createElement('option');o.value=k;o.textContent=icons[k]+' '+tCategory(k);s.append(o)});if([...s.options].some(o=>o.value===old))s.value=old}
+function updateCategoryFilter(){const s=$('categoryFilter'),old=s.value;s.innerHTML='';const all=document.createElement('option');all.value='all';all.textContent=tr('allCategories');s.append(all);categories.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=icons[k]+' '+tCategory(k);s.append(o)});s.value=old||'all'}
+function updateCategoryBudgetOptions(){const s=$('categoryBudgetCategory');if(!s)return;const old=s.value;s.innerHTML='';categories.filter(k=>k!=='salary').forEach(k=>{const o=document.createElement('option');o.value=k
